@@ -1,0 +1,36 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* Typography and tiny enhancements to match your original look */
+:root {
+  --header-height: 80px;
+}
+
+.gradient-cta {
+  @apply bg-gradient-to-tr from-[color:var(--from,#3e47dd)] to-[color:var(--to,#262a98)] text-white;
+}
+
+.btn {
+  @apply inline-flex items-center justify-center rounded-md px-5 py-2.5 font-semibold transition;
+}
+
+.btn-primary {
+  @apply gradient-cta shadow-soft hover:opacity-95;
+}
+
+.nav-link {
+  @apply px-3 hover:text-red-600 transition;
+}
+
+.badge {
+  @apply absolute top-3 left-3 z-10 rounded bg-red-600 px-2 py-1 text-xs font-bold text-white shadow;
+}
+
+.card {
+  @apply rounded-xl bg-white shadow-soft overflow-hidden;
+}
+
+.input {
+  @apply w-full rounded-lg border border-indigo-200 bg-gray-50 px-4 py-3 text-lg outline-none focus:ring-2;
+}
