@@ -49,22 +49,37 @@ function SectionHeader({ title, sub }: { title: string, sub: string }) {
 
 export function LifeStyle() {
   return (
-    <section className="py-10">
-      <SectionHeader title="Life Style" sub="List of trending searches across Italy" />
+    <section className="py-16 bg-gradient-to-b from-gray-50 to-white">
+      <motion.div
+        initial={{ opacity: 0, y: 30 }}
+        whileInView={{ opacity: 1, y: 0 }}
+        viewport={{ once: true }}
+        transition={{ duration: 0.6 }}
+      >
+        <SectionHeader title="Life Style" sub="List of trending searches across Italy" />
+      </motion.div>
       <div className="mx-auto max-w-7xl px-4">
-        <div className="grid grid-cols-2 sm:grid-cols-5 gap-3">
+        <div className="grid grid-cols-2 sm:grid-cols-5 gap-4">
           {lifestyle.map((i, idx) => (
             <motion.a
-              whileHover={{ y: -2 }}
               key={idx}
-              className="card group text-center"
+              className="card group text-center hover:shadow-2xl transition-all duration-300 overflow-hidden"
               href="#"
+              initial={{ opacity: 0, y: 30 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              viewport={{ once: true }}
+              transition={{ duration: 0.5, delay: idx * 0.1 }}
+              whileHover={{ y: -8, scale: 1.02 }}
+              whileTap={{ scale: 0.98 }}
             >
               <div className="flex flex-col">
-                <img src={i.img} className="h-28 w-full object-cover" />
-                <div className="px-3 py-3">
-                  <h4 className="font-semibold">{i.label}</h4>
-                  <p className="text-slate-500">{String(i.count).padStart(2, '0')}</p>
+                <div className="relative overflow-hidden">
+                  <img src={i.img} className="h-32 w-full object-cover group-hover:scale-110 transition-transform duration-500" loading="lazy" />
+                  <div className="absolute inset-0 bg-gradient-to-t from-black/20 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300" />
+                </div>
+                <div className="px-4 py-4">
+                  <h4 className="font-bold text-gray-800 group-hover:text-blue-600 transition-colors duration-300">{i.label}</h4>
+                  <p className="text-slate-500 font-medium">{String(i.count).padStart(2, '0')} cars</p>
                 </div>
               </div>
             </motion.a>
@@ -77,23 +92,35 @@ export function LifeStyle() {
 
 export function BodyType() {
   return (
-    <section className="py-10">
-      <SectionHeader title="Body Type" sub="List of cars categorised by body type" />
+    <section className="py-16 bg-white">
+      <motion.div
+        initial={{ opacity: 0, y: 30 }}
+        whileInView={{ opacity: 1, y: 0 }}
+        viewport={{ once: true }}
+        transition={{ duration: 0.6 }}
+      >
+        <SectionHeader title="Body Type" sub="List of cars categorised by body type" />
+      </motion.div>
       <div className="mx-auto max-w-7xl px-4">
-        <div className="grid grid-cols-2 lg:grid-cols-8 text-center sm:divide-x sm:divide-dashed sm:divide-slate-400">
+        <div className="grid grid-cols-2 lg:grid-cols-8 text-center gap-4 lg:gap-0 lg:divide-x lg:divide-dashed lg:divide-slate-300">
           {bodyTypes.map((i, idx) => (
             <motion.a
               key={idx}
               href="#"
-              className="flex h-36 flex-col items-center justify-center"
-              initial={{ opacity: 0, y: 12 }}
+              className="flex h-40 flex-col items-center justify-center p-4 rounded-lg hover:bg-gradient-to-b hover:from-blue-50 hover:to-purple-50 transition-all duration-300 group"
+              initial={{ opacity: 0, y: 30 }}
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true, margin: '-100px' }}
-              transition={{ duration: .25, delay: idx * 0.04 }}
+              transition={{ duration: 0.5, delay: idx * 0.08 }}
+              whileHover={{ y: -4, scale: 1.05 }}
+              whileTap={{ scale: 0.95 }}
             >
-              <img src={i.img} className="h-16 w-24 object-cover rounded" />
-              <p className="mt-2 font-semibold">{i.label}</p>
-              <span className="text-slate-500">{i.count}</span>
+              <div className="relative">
+                <img src={i.img} className="h-16 w-24 object-cover rounded-lg shadow-md group-hover:shadow-xl transition-shadow duration-300" loading="lazy" />
+                <div className="absolute inset-0 bg-gradient-to-t from-blue-600/20 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300 rounded-lg" />
+              </div>
+              <p className="mt-3 font-bold text-gray-800 group-hover:text-blue-600 transition-colors duration-300">{i.label}</p>
+              <span className="text-slate-500 font-medium">{i.count} cars</span>
             </motion.a>
           ))}
         </div>
@@ -104,18 +131,45 @@ export function BodyType() {
 
 export function PopularBrands() {
   return (
-    <section className="py-10">
-      <SectionHeader title="Popular Brands" sub="Used cars categorised by brands" />
-      <div className="mx-auto max-w-7xl px-4">
-        <div className="grid grid-cols-2 lg:grid-cols-10 text-center divide-y divide-x divide-dashed divide-slate-400">
+    <section className="py-20 bg-gradient-to-br from-gray-100 to-white overflow-hidden">
+      <motion.div
+        initial={{ opacity: 0, y: 50 }}
+        whileInView={{ opacity: 1, y: 0 }}
+        viewport={{ once: true, amount: 0.3 }}
+        transition={{ duration: 0.8, ease: "easeOut" }}
+        className="text-center mb-16"
+      >
+        <SectionHeader title="Popular Brands" sub="Discover quality used cars, meticulously categorized by leading brands." />
+      </motion.div>
+      <div className="mx-auto max-w-7xl px-6">
+        <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-5 lg:grid-cols-10 gap-x-4 gap-y-8 lg:gap-x-0 lg:divide-x lg:divide-dashed lg:divide-gray-300">
           {popularBrands.map((i, idx) => (
-            <a key={idx} href="#" className="px-3 py-5 hover:bg-slate-50">
-              <div className="flex flex-col items-center gap-2">
-                <img src={i.img} className="h-10 w-10 object-contain" />
-                <p className="text-sm font-semibold">{i.label}</p>
-                <span className="text-xs text-slate-500">{i.count}</span>
+            <motion.a 
+              key={idx} 
+              href="#" 
+              className="relative flex flex-col items-center justify-center p-6 group rounded-xl transition-all duration-500 ease-out
+                         hover:bg-white hover:shadow-xl hover:shadow-blue-100 hover:scale-105
+                         focus:outline-none focus:ring-4 focus:ring-blue-300 focus:ring-opacity-75"
+              initial={{ opacity: 0, y: 60, scale: 0.95 }}
+              whileInView={{ opacity: 1, y: 0, scale: 1 }}
+              viewport={{ once: true, amount: 0.2 }}
+              transition={{ duration: 0.7, delay: idx * 0.07, ease: "easeOut" }}
+              whileHover={{ y: -8, scale: 1.08, rotate: 2 }}
+              whileTap={{ scale: 0.98, rotate: -2 }}
+            >
+              <div className="relative mb-4">
+                <img 
+                  src={i.img} 
+                  alt={i.label} 
+                  className="h-16 w-16 object-contain transition-transform duration-500 ease-out group-hover:scale-125 group-hover:rotate-6"
+                  loading="lazy" 
+                />
+                <div className="absolute inset-0 bg-gradient-to-br from-blue-500/20 to-purple-500/20 opacity-0 group-hover:opacity-100 transition-opacity duration-500 rounded-full blur-sm" />
               </div>
-            </a>
+              <p className="text-lg font-extrabold text-gray-900 group-hover:text-blue-700 transition-colors duration-500 mb-1">{i.label}</p>
+              <span className="text-sm text-gray-600 font-medium group-hover:text-purple-600 transition-colors duration-500">{i.count} cars</span>
+              <div className="absolute inset-0 border-2 border-transparent rounded-xl group-hover:border-blue-400 transition-all duration-500 ease-out" />
+            </motion.a>
           ))}
         </div>
       </div>
